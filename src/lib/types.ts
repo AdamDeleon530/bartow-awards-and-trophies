@@ -2,16 +2,21 @@ export interface Product {
   id: string;
   name: string;
   categoryId: string;
+  subcategory?: string;
   description: string;
   details?: string;
-  material?: string;
+  sku: string;
+  skuVariants?: Array<{ sku: string; size: string; finish?: string }>;
   sizes?: string[];
-  colors?: string[];
   finishes?: string[];
+  colors?: string[];
+  material?: string;
+  sports?: string[];
+  subjects?: string[];
   imageUrl: string;
   featured: boolean;
   tags: string[];
-  priceRange?: string;
+  source?: string;
 }
 
 export interface Category {
