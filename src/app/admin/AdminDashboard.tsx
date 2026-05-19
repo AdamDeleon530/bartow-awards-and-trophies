@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { business } from "@/config/business";
 import {
   RefreshCw, Download, LogOut, Search, Filter,
   CheckCircle, AlertCircle, Loader2, Package, Tag
@@ -120,7 +121,7 @@ export default function AdminDashboard() {
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div>
             <h1 className="text-lg font-bold text-gray-900">Admin — Catalog Manager</h1>
-            <p className="text-xs text-gray-500">Bartow Awards &amp; Trophies</p>
+            <p className="text-xs text-gray-500">{business.name}</p>
           </div>
           <div className="flex items-center gap-2">
             <button

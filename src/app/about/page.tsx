@@ -1,10 +1,12 @@
 import { Metadata } from "next";
-import Link from "next/link";
-import { Award, Clock, MapPin, Heart, ArrowRight } from "lucide-react";
+import { Award, Clock, MapPin, Heart } from "lucide-react";
+import ContactCTA from "@/components/layout/ContactCTA";
+import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import { business } from "@/config/business";
 
 export const metadata: Metadata = {
-  title: "About Us | Bartow Awards & Trophies",
-  description: "Serving Bartow, Florida since 1985 with custom trophies, plaques, medals, engraving, and awards for every occasion.",
+  title: `About Us | ${business.name}`,
+  description: `Serving ${business.address.cityFull} since ${business.founded} with custom trophies, plaques, medals, engraving, and awards for every occasion.`,
 };
 
 export default function AboutPage() {
@@ -13,10 +15,10 @@ export default function AboutPage() {
       {/* Header */}
       <div style={{ background: "var(--navy)" }} className="py-12 px-4">
         <div className="max-w-7xl mx-auto">
-          <p className="text-sm text-white/50 mb-2">
-            <Link href="/" className="hover:text-white/80 transition-colors">Home</Link> / About
-          </p>
-          <h1 className="text-3xl md:text-4xl font-bold text-white">About Bartow Awards &amp; Trophies</h1>
+          <div className="mb-2">
+            <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+          </div>
+          <h1 className="text-3xl md:text-4xl font-bold text-white">About {business.name}</h1>
           <p className="text-white/60 mt-2">Your local award and engraving specialists since 1985.</p>
         </div>
       </div>
@@ -29,7 +31,7 @@ export default function AboutPage() {
         </div>
         <div className="prose prose-gray max-w-none text-gray-600 leading-relaxed space-y-4 text-base">
           <p>
-            Bartow Awards &amp; Trophies — formerly McBroom&apos;s Stamps — has been serving Bartow, Florida and the surrounding Polk County area since 1985.
+            {business.name} — formerly McBroom&apos;s Stamps — has been serving {business.address.cityFull} and the surrounding Polk County area since {business.founded}.
             For over four decades we&apos;ve helped schools, sports leagues, businesses, military organizations, and individuals celebrate their achievements
             with quality custom awards.
           </p>
@@ -69,21 +71,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section style={{ background: "var(--navy)" }} className="py-14 px-4 text-center">
-        <h2 className="text-2xl font-bold text-white mb-3">Ready to Get Started?</h2>
-        <p className="text-white/60 mb-6 max-w-md mx-auto text-sm">
-          Browse our catalog, build your quote list, and send us a message. We&apos;ll handle the rest.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/catalog" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-white text-sm hover:opacity-90 transition-opacity" style={{ background: "var(--gold)" }}>
-            Browse Catalog <ArrowRight size={14} />
-          </Link>
-          <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-white/90 text-sm border border-white/30 hover:bg-white/10 transition-colors">
-            Contact Us
-          </Link>
-        </div>
-      </section>
+      <ContactCTA />
     </div>
   );
 }

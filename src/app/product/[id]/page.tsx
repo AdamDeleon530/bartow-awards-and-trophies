@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Phone } from "lucide-react";
 import { products } from "@/data/products";
 import { categories } from "@/data/categories";
+import { business } from "@/config/business";
 import AddToQuoteButton from "@/components/catalog/AddToQuoteButton";
 import ProductCard from "@/components/catalog/ProductCard";
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props) {
   const product = products.find((p) => p.id === id);
   if (!product) return {};
   return {
-    title: `${product.name} (${product.id}) | Bartow Awards & Trophies`,
+    title: `${product.name} (${product.id}) | ${business.name}`,
     description: product.description,
   };
 }
@@ -154,8 +155,8 @@ export default async function ProductPage({ params }: Props) {
               <div>
                 <p className="text-sm font-semibold text-gray-700">Questions about this product?</p>
                 <p className="text-xs text-gray-500 mt-0.5">
-                  Call <a href="tel:8635343557" className="underline">(863) 534-3557</a> or{" "}
-                  <a href="mailto:sam@mcbroomsstamps.com" className="underline">email us</a>.
+                  Call <a href={business.phone.href} className="underline">{business.phone.display}</a> or{" "}
+                  <a href={business.email.href} className="underline">email us</a>.
                   We're happy to help with custom engraving, sizes, and bulk orders.
                 </p>
               </div>

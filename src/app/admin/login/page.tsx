@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock } from "lucide-react";
+import { business } from "@/config/business";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -43,7 +44,7 @@ export default function AdminLoginPage() {
             <Lock size={24} style={{ color: "var(--gold)" }} />
           </div>
           <h1 className="text-2xl font-bold text-gray-900">Admin Login</h1>
-          <p className="text-sm text-gray-500 mt-1">Bartow Awards &amp; Trophies</p>
+          <p className="text-sm text-gray-500 mt-1">{business.name}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

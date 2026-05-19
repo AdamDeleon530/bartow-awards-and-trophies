@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import CatalogBrowser from "@/components/catalog/CatalogBrowser";
 import { categories } from "@/data/categories";
 import { products } from "@/data/products";
+import { business } from "@/config/business";
 
 interface Props {
   params: Promise<{ category: string }>;
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   const cat = categories.find((c) => c.slug === slug);
   if (!cat) return {};
   return {
-    title: `${cat.name} | Bartow Awards & Trophies`,
+    title: `${cat.name} | ${business.name}`,
     description: cat.description,
   };
 }

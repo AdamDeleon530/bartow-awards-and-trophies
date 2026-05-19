@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { business } from "@/config/business";
 
 interface QuoteLineItem {
   id: string;
@@ -42,7 +43,7 @@ export async function POST(req: NextRequest) {
       .join("\n");
 
     const emailBody = [
-      `New Quote Request — Bartow Awards & Trophies`,
+      `New Quote Request — ${business.name}`,
       ``,
       `Customer: ${customerName}`,
       `Email:    ${customerEmail}`,

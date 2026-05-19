@@ -2,10 +2,11 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import ContactForm from "./ContactForm";
+import { business } from "@/config/business";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Bartow Awards & Trophies",
-  description: "Get in touch with Bartow Awards & Trophies. Call, email, or visit us in Bartow, Florida.",
+  title: `Contact Us | ${business.name}`,
+  description: `Get in touch with ${business.name}. Call, email, or visit us in ${business.address.cityFull}.`,
 };
 
 export default function ContactPage() {
@@ -29,15 +30,15 @@ export default function ContactPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Get In Touch</h2>
           <div className="space-y-5">
             <InfoRow icon={<Phone size={18} />} label="Phone">
-              <a href="tel:8635343557" className="font-semibold hover:underline">(863) 534-3557</a>
+              <a href={business.phone.href} className="font-semibold hover:underline">{business.phone.display}</a>
             </InfoRow>
             <InfoRow icon={<Mail size={18} />} label="Email">
-              <a href="mailto:sam@mcbroomsstamps.com" className="font-semibold hover:underline break-all">
-                sam@mcbroomsstamps.com
+              <a href={business.email.href} className="font-semibold hover:underline break-all">
+                {business.email.display}
               </a>
             </InfoRow>
             <InfoRow icon={<MapPin size={18} />} label="Address">
-              <span>1560 N. Park Avenue<br />Bartow, Florida 33830</span>
+              <span>{business.address.line1}<br />{business.address.line2}</span>
             </InfoRow>
             <InfoRow icon={<Clock size={18} />} label="Hours">
               <div>
@@ -50,9 +51,9 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-8 p-5 rounded-2xl bg-amber-50 border border-amber-100">
-            <p className="text-sm font-semibold text-amber-800 mb-1">Tip: Use the Quote List</p>
+            <p className="text-sm font-semibold text-amber-800 mb-1">Need inspiration?</p>
             <p className="text-sm text-amber-700">
-              Browse our catalog, add items to your quote list, then submit a quote request — it&apos;s the fastest way to get accurate details and engraving options.
+              Browse our catalog to explore trophies, plaques, medals, gifts, and more. See something you like? Just mention it in your message and we&apos;ll take it from there.
             </p>
             <Link href="/catalog" className="inline-block mt-3 text-xs font-bold underline" style={{ color: "var(--gold)" }}>
               Browse the catalog →

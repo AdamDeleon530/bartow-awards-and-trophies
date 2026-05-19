@@ -1,0 +1,25 @@
+export const business = {
+  name: "Bartow Awards & Gifts",
+  namePrimary: "Bartow Awards",
+  nameSuffix: "& Gifts",
+  founded: 1985,
+  phone: {
+    display: "(863) 534-3557",
+    href: "tel:8635343557",
+  },
+  email: {
+    display: "sam@mcbroomsstamps.com",
+    href: "mailto:sam@mcbroomsstamps.com",
+  },
+  address: {
+    line1: "1560 N. Park Avenue",
+    line2: "Bartow, Florida 33830",
+    city: "Bartow, FL",
+    cityFull: "Bartow, Florida",
+  },
+  hours: {
+    short: "Mon–Fri 10am–5:30pm",
+    detail: "Mon–Fri: 10am–5:30pm",
+    note: "Closed 1–2pm daily",
+  },
+} as const;
