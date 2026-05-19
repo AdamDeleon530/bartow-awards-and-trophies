@@ -40,19 +40,18 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
       </div>
 
       {/* Grid */}
-      <motion.div
-        layout
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
-      >
-        <AnimatePresence>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeCategory}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.22, ease: "easeInOut" }}
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+        >
           {filtered.map((img, idx) => (
-            <motion.div
+            <div
               key={img.id}
-              layout
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
               className="relative aspect-square overflow-hidden rounded-xl cursor-pointer group bg-gray-100"
               onClick={() => openLightbox(idx)}
             >
@@ -68,10 +67,10 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
                   <p className="text-white text-xs leading-snug">{img.caption}</p>
                 </div>
               )}
-            </motion.div>
+            </div>
           ))}
-        </AnimatePresence>
-      </motion.div>
+        </motion.div>
+      </AnimatePresence>
 
       {/* Lightbox */}
       <AnimatePresence>

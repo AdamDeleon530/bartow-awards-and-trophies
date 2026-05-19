@@ -1,6 +1,9 @@
 export type GalleryCategory = "trophies" | "plaques" | "awards" | "figurines";
 
-export const galleryCategories: { id: GalleryCategory | "all"; label: string }[] = [
+export const galleryCategories: {
+  id: GalleryCategory | "all";
+  label: string;
+}[] = [
   { id: "all", label: "All" },
   { id: "trophies", label: "Trophies" },
   { id: "plaques", label: "Plaques" },
@@ -91,7 +94,8 @@ export const galleryImages: GalleryImage[] = [
     id: "g1",
     src: "/images/gallery_1.jpg",
     alt: "Bald eagle figurines with American flags",
-    caption: "Patriotic eagle figurines — perfect for military or civic recognition",
+    caption:
+      "Patriotic eagle figurines — perfect for military or civic recognition",
     category: "figurines",
   },
   {
@@ -120,12 +124,12 @@ export interface TeamMember {
 }
 
 export const teamMembers: TeamMember[] = [
-  {
-    id: "tm1",
-    src: "/images/lori_with_trophies.jpg",
-    alt: "Staff member with trophy display case",
-    caption: "Our team knows awards inside and out",
-  },
+  // {
+  //   id: "tm1",
+  //   src: "/images/lori_with_trophies.jpg",
+  //   alt: "Staff member with trophy display case",
+  //   caption: "Our team knows awards inside and out",
+  // },
   {
     id: "tm2",
     src: "/images/lori_with_superman.jpg",
