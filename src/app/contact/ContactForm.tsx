@@ -33,10 +33,18 @@ export default function ContactForm() {
     if (!validate()) return;
     setStatus("sending");
 
-    // In production, wire this to your mail API route
-    await new Promise((r) => setTimeout(r, 1000));
-    setStatus("success");
-    setForm(empty);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error();
+      setStatus("success");
+      setForm(empty);
+    } catch {
+      setStatus("error");
+    }
   };
 
   if (status === "success") {
@@ -83,6 +91,9 @@ export default function ContactForm() {
           onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
           className={`${inputCls(!!errors.message)} resize-none`} />
       </Field>
+      {status === "error" && (
+        <p className="text-sm text-red-600 text-center">Something went wrong. Please call us or try again.</p>
+      )}
       <button type="submit" disabled={status === "sending"}
         className="w-full py-3.5 rounded-full font-semibold text-white text-sm hover:opacity-90 transition-opacity disabled:opacity-60"
         style={{ background: "var(--navy)" }}>
