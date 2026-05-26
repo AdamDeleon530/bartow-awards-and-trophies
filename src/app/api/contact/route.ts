@@ -61,8 +61,8 @@ export async function POST(req: NextRequest) {
 
     if (!res.ok) {
       const err = await res.json();
-      console.error("Graph API error:", err);
-      throw new Error("Graph API sendMail failed");
+      console.error("Graph API error:", JSON.stringify(err, null, 2));
+      return NextResponse.json({ error: err?.error?.message || "Failed to send message." }, { status: 500 });
     }
 
     return NextResponse.json({ ok: true });

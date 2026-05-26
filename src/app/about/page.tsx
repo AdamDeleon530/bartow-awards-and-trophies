@@ -88,7 +88,7 @@ export default async function AboutPage() {
       {/* Hero */}
       <div className="relative h-72 md:h-[30rem] w-full overflow-hidden">
         <Image
-          src="/images/storefront.jpg"
+          src={page?.heroImageUrl || "/images/storefront.jpg"}
           alt="Bartow Awards & Gifts storefront"
           fill
           className="object-cover object-top"

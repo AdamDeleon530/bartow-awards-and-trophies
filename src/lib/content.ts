@@ -19,6 +19,7 @@ export interface PageContent {
   title: string;
   excerpt: string;
   content: string;
+  heroImageUrl: string;
   // Custom fields registered on the page post type
   hero_badge: string;
   heading_highlight: string;
@@ -33,7 +34,7 @@ export interface PageContent {
 export async function fetchPageContent(slug: string): Promise<PageContent | null> {
   try {
     const res = await fetch(
-      `${WP_BASE}/pages?slug=${encodeURIComponent(slug)}&_fields=title,excerpt,content,hero_badge,heading_highlight,cta_primary_label,cta_secondary_label,sticky_bar_text,tip_title,tip_body,yoast_head_json`,
+      `${WP_BASE}/pages?slug=${encodeURIComponent(slug)}&_fields=title,excerpt,content,hero_badge,heading_highlight,cta_primary_label,cta_secondary_label,sticky_bar_text,tip_title,tip_body,yoast_head_json,_links&_embed=wp:featuredmedia`,
       { next: { revalidate: 3600 } }
     );
     if (!res.ok) return null;
@@ -44,6 +45,7 @@ export async function fetchPageContent(slug: string): Promise<PageContent | null
       title:                strip(page.title?.rendered   || ""),
       excerpt:              strip(page.excerpt?.rendered || ""),
       content:              page.content?.rendered       || "",
+      heroImageUrl:         page._embedded?.["wp:featuredmedia"]?.[0]?.source_url ?? "",
       hero_badge:           page.hero_badge           || "",
       heading_highlight:    page.heading_highlight    || "",
       cta_primary_label:    page.cta_primary_label    || "",
