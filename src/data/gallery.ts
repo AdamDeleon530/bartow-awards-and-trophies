@@ -144,7 +144,8 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: "tm4",
-    src: "/images/worker_with_superman.jpg",
+    src: "/images/kristen_with_superman.jpg",
     alt: "Team member at our previous location",
+    name: "Kristen",
   },
 ];

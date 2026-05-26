@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Phone, Mail } from "lucide-react";
 import GalleryGrid from "./GalleryGrid";
-import { galleryImages } from "@/data/gallery";
+import { galleryImages, type GalleryImage, type GalleryCategory } from "@/data/gallery";
+import { fetchWpGallery } from "@/lib/wordpress";
 import { business } from "@/config/business";
 
 export const metadata: Metadata = {
@@ -10,7 +11,30 @@ export const metadata: Metadata = {
   description: `Browse our gallery of custom trophies, plaques, awards, and figurines made at ${business.name} in ${business.address.cityFull}.`,
 };
 
-export default function GalleryPage() {
+const validCategories = new Set(["trophies", "plaques", "awards", "figurines"]);
+
+function stripHtml(html: string) {
+  return html.replace(/<[^>]+>/g, "").replace(/&[a-z]+;/gi, " ").trim();
+}
+
+export default async function GalleryPage() {
+  const wpMedia = await fetchWpGallery();
+
+  // Map WordPress media to GalleryImage — fall back to static data if WordPress has none
+  const images: GalleryImage[] =
+    wpMedia.length > 0
+      ? wpMedia.map((m) => {
+          const cat = stripHtml(m.caption.rendered).toLowerCase() as GalleryCategory;
+          return {
+            id: String(m.id),
+            src: m.source_url,
+            alt: m.alt_text || "",
+            caption: stripHtml(m.description.rendered) || undefined,
+            category: validCategories.has(cat) ? cat : "awards",
+          };
+        })
+      : galleryImages;
+
   return (
     <>
       <div className="pb-20">
@@ -28,7 +52,7 @@ export default function GalleryPage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 py-10">
-          <GalleryGrid images={galleryImages} />
+          <GalleryGrid images={images} />
         </div>
       </div>
 

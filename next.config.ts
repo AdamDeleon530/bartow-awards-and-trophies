@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "www.mmawards.com",
       },
+      {
+        protocol: "https",
+        hostname: "bartowawards.com",
+      },
     ],
   },
 };
