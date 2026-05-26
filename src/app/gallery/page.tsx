@@ -1,15 +1,18 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import { Phone, Mail } from "lucide-react";
 import GalleryGrid from "./GalleryGrid";
-import { galleryImages, type GalleryImage, type GalleryCategory } from "@/data/gallery";
+import { type GalleryImage, type GalleryCategory } from "@/data/gallery";
 import { fetchWpGallery } from "@/lib/wordpress";
-import { business } from "@/config/business";
+import { getBusinessConfig } from "@/lib/config";
+import { fetchPageContent } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: `Gallery | ${business.name}`,
-  description: `Browse our gallery of custom trophies, plaques, awards, and figurines made at ${business.name} in ${business.address.cityFull}.`,
-};
+export async function generateMetadata() {
+  const page = await fetchPageContent("gallery");
+  return {
+    title: page?.seo.title || "Gallery | Bartow Awards & Gifts",
+    description: page?.seo.description || "",
+  };
+}
 
 const validCategories = new Set(["trophies", "plaques", "awards", "figurines"]);
 
@@ -18,36 +21,33 @@ function stripHtml(html: string) {
 }
 
 export default async function GalleryPage() {
-  const wpMedia = await fetchWpGallery();
+  const [business, page, wpMedia] = await Promise.all([
+    getBusinessConfig(),
+    fetchPageContent("gallery"),
+    fetchWpGallery(),
+  ]);
 
-  // Map WordPress media to GalleryImage — fall back to static data if WordPress has none
-  const images: GalleryImage[] =
-    wpMedia.length > 0
-      ? wpMedia.map((m) => {
-          const cat = stripHtml(m.caption.rendered).toLowerCase() as GalleryCategory;
-          return {
-            id: String(m.id),
-            src: m.source_url,
-            alt: m.alt_text || "",
-            caption: stripHtml(m.description.rendered) || undefined,
-            category: validCategories.has(cat) ? cat : "awards",
-          };
-        })
-      : galleryImages;
+  const images: GalleryImage[] = wpMedia.map((m) => {
+    const cat = stripHtml(m.caption.rendered).toLowerCase() as GalleryCategory;
+    return {
+      id: String(m.id),
+      src: m.source_url,
+      alt: m.alt_text || "",
+      caption: stripHtml(m.description.rendered) || undefined,
+      category: validCategories.has(cat) ? cat : "awards",
+    };
+  });
 
   return (
     <>
       <div className="pb-20">
-        {/* Header */}
         <div style={{ background: "var(--navy)" }} className="py-12 px-4">
           <div className="max-w-7xl mx-auto">
             <p className="text-sm text-white/50 mb-2">
               <Link href="/" className="hover:text-white/80 transition-colors">Home</Link> / Gallery
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold text-white">Our Work</h1>
-            <p className="text-white/60 mt-2 text-sm">
-              Browse our selection of trophies, plaques, awards, and custom gifts.
-            </p>
+            <h1 className="text-3xl md:text-4xl font-bold text-white">{page?.title || "Gallery"}</h1>
+            <p className="text-white/60 mt-2 text-sm">{page?.excerpt}</p>
           </div>
         </div>
 
@@ -62,9 +62,7 @@ export default async function GalleryPage() {
         style={{ background: "rgba(10,27,60,0.92)" }}
       >
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white text-sm font-medium">
-            See something you like? <span className="text-white/60 font-normal">Give us a call or send a message.</span>
-          </p>
+          <p className="text-white text-sm font-medium">{page?.sticky_bar_text}</p>
           <div className="flex items-center gap-2 flex-shrink-0">
             <a
               href={business.phone.href}
@@ -77,7 +75,7 @@ export default async function GalleryPage() {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-white hover:opacity-90 transition-opacity"
               style={{ background: "var(--gold)" }}
             >
-              <Mail size={13} /> Email Us
+              <Mail size={13} /> {business.cta.emailLabel}
             </a>
           </div>
         </div>

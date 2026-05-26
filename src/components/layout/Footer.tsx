@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import { business } from "@/config/business";
+import { getBusinessConfig } from "@/lib/config";
 
-export default function Footer() {
+export default async function Footer() {
+  const business = await getBusinessConfig();
+
   return (
     <footer style={{ background: "var(--navy)" }} className="text-white">
       <div className="max-w-7xl mx-auto px-4 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -14,7 +16,7 @@ export default function Footer() {
             <p className="text-sm tracking-widest uppercase font-semibold" style={{ color: "var(--gold-light)" }}>{business.nameSuffix}</p>
           </div>
           <p className="text-sm text-white/60 leading-relaxed mb-4">
-            Serving {business.address.cityFull} and beyond since {business.founded}. Custom engraving, trophies, plaques, badges, and more.
+            Serving {business.address.cityFull} and beyond since {business.founded}. {business.footer.tagline}
           </p>
           <div className="divider-gold" />
         </div>
@@ -47,9 +49,7 @@ export default function Footer() {
             </li>
             <li className="flex gap-2.5">
               <Mail size={15} className="flex-shrink-0" style={{ color: "var(--gold)" }} />
-              <a href={business.email.href} className="hover:text-white transition-colors break-all">
-                {business.email.display}
-              </a>
+              <a href={business.email.href} className="hover:text-white transition-colors break-all">{business.email.display}</a>
             </li>
             <li className="flex gap-2.5">
               <Clock size={15} className="flex-shrink-0 mt-0.5" style={{ color: "var(--gold)" }} />

@@ -1,14 +1,15 @@
 import { Phone } from "lucide-react";
-import { business } from "@/config/business";
+import { getBusinessConfig } from "@/lib/config";
 
-export default function ContactCTA() {
+export default async function ContactCTA() {
+  const business = await getBusinessConfig();
+  const { cta } = business;
+
   return (
     <section className="py-14 px-4" style={{ background: "var(--navy)" }}>
       <div className="max-w-3xl mx-auto text-center">
-        <h2 className="text-3xl font-bold text-white mb-3">Have a Question?</h2>
-        <p className="text-white/70 mb-6">
-          Give us a call or send an email — we&apos;ve been helping customers find the perfect award for every occasion since {business.founded}.
-        </p>
+        <h2 className="text-3xl font-bold text-white mb-3">{cta.heading}</h2>
+        <p className="text-white/70 mb-6">{cta.body}</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href={business.phone.href}
@@ -21,7 +22,7 @@ export default function ContactCTA() {
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-white text-sm hover:opacity-90 transition-opacity"
             style={{ background: "var(--gold)" }}
           >
-            Email Us
+            {cta.emailLabel}
           </a>
         </div>
       </div>

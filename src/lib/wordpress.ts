@@ -16,14 +16,50 @@ export interface WpMedia {
   date: string;
   source_url: string;
   alt_text: string;
-  // caption.rendered holds the gallery category (e.g. "trophies")
   caption: { rendered: string };
-  // description.rendered holds the display caption shown on the card
   description: { rendered: string };
   media_details: { width: number; height: number };
 }
 
-function stripHtml(html: string) {
+export interface WpTeamMember {
+  id: number;
+  title: { rendered: string };
+  menu_order: number;
+  member_role: string;
+  _embedded?: {
+    "wp:featuredmedia"?: Array<{ source_url: string; alt_text: string }>;
+  };
+}
+
+export interface WpCatalogItem {
+  id: number;
+  title: { rendered: string };
+  menu_order: number;
+  iframe_url: string;
+}
+
+export interface WpTrustItem {
+  id: number;
+  title: { rendered: string };
+  menu_order: number;
+  icon_name: string;
+}
+
+export interface WpFeature {
+  id: number;
+  title: { rendered: string };
+  excerpt: { rendered: string };
+  menu_order: number;
+  icon_name: string;
+}
+
+export interface WpPage {
+  id: number;
+  slug: string;
+  content: { rendered: string };
+}
+
+export function stripHtml(html: string) {
   return html.replace(/<[^>]+>/g, "").replace(/&[a-z]+;/gi, " ").trim();
 }
 
@@ -48,12 +84,77 @@ export async function fetchWpGallery(): Promise<WpMedia[]> {
     );
     if (!res.ok) return [];
     const items: WpMedia[] = await res.json();
-    // Only return images where caption matches a known gallery category
     const validCategories = ["trophies", "plaques", "awards", "figurines"];
     return items.filter((m) =>
       validCategories.includes(stripHtml(m.caption.rendered).toLowerCase())
     );
   } catch {
     return [];
+  }
+}
+
+export async function fetchTeamMembers(): Promise<WpTeamMember[]> {
+  try {
+    const res = await fetch(
+      `${WP_BASE}/team_members?_embed&status=publish&per_page=20&orderby=menu_order&order=asc`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return [];
+    return res.json();
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchCatalogItems(): Promise<WpCatalogItem[]> {
+  try {
+    const res = await fetch(
+      `${WP_BASE}/catalog_items?status=publish&per_page=50&orderby=menu_order&order=asc`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return [];
+    return res.json();
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchTrustItems(): Promise<WpTrustItem[]> {
+  try {
+    const res = await fetch(
+      `${WP_BASE}/trust_items?status=publish&per_page=20&orderby=menu_order&order=asc`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return [];
+    return res.json();
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchFeatures(): Promise<WpFeature[]> {
+  try {
+    const res = await fetch(
+      `${WP_BASE}/features?status=publish&per_page=20&orderby=menu_order&order=asc`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return [];
+    return res.json();
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchPageBySlug(slug: string): Promise<WpPage | null> {
+  try {
+    const res = await fetch(
+      `${WP_BASE}/pages?slug=${encodeURIComponent(slug)}`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return null;
+    const pages: WpPage[] = await res.json();
+    return pages[0] ?? null;
+  } catch {
+    return null;
   }
 }

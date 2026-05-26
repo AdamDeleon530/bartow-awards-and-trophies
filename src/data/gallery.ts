@@ -122,30 +122,3 @@ export interface TeamMember {
   name?: string;
   caption?: string;
 }
-
-export const teamMembers: TeamMember[] = [
-  // {
-  //   id: "tm1",
-  //   src: "/images/lori_with_trophies.jpg",
-  //   alt: "Staff member with trophy display case",
-  //   caption: "Our team knows awards inside and out",
-  // },
-  {
-    id: "tm2",
-    src: "/images/lori_with_superman.jpg",
-    alt: "Lori at our previous location",
-    name: "Lori",
-  },
-  {
-    id: "tm3",
-    src: "/images/sean_with_superman.jpg",
-    alt: "Sean at our previous location",
-    name: "Sean",
-  },
-  {
-    id: "tm4",
-    src: "/images/kristen_with_superman.jpg",
-    alt: "Team member at our previous location",
-    name: "Kristen",
-  },
-];

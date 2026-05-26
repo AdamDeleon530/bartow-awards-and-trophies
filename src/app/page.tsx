@@ -1,16 +1,36 @@
 import Link from "next/link";
 import { ArrowRight, Award, Phone, Star, CheckCircle } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import ContactCTA from "@/components/layout/ContactCTA";
 import RssFeed from "@/components/home/RssFeed";
+import { fetchTrustItems, stripHtml } from "@/lib/wordpress";
+import { fetchPageContent } from "@/lib/content";
 
-export default function HomePage() {
+const ICON_MAP: Record<string, LucideIcon> = { Award, Star, CheckCircle, Phone };
+
+export async function generateMetadata() {
+  const page = await fetchPageContent("home");
+  return {
+    title: page?.seo.title || "Bartow Awards & Gifts",
+    description: page?.seo.description || "",
+  };
+}
+
+export default async function HomePage() {
+  const [page, wpTrustItems] = await Promise.all([
+    fetchPageContent("home"),
+    fetchTrustItems(),
+  ]);
+
+  const trustItems: { icon: string; label: string }[] = wpTrustItems.map((item) => ({
+    icon: item.icon_name ?? "Award",
+    label: stripHtml(item.title.rendered),
+  }));
+
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section
-        className="relative overflow-hidden"
-        style={{ background: "var(--navy)" }}
-      >
+      <section className="relative overflow-hidden" style={{ background: "var(--navy)" }}>
         <div
           className="absolute inset-0 opacity-5"
           style={{
@@ -20,26 +40,26 @@ export default function HomePage() {
         />
 
         <div className="relative max-w-5xl mx-auto px-4 py-24 md:py-32 text-center">
-          <div
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-6"
-            style={{
-              background: "rgba(200,151,30,0.15)",
-              color: "var(--gold-light)",
-              border: "1px solid rgba(200,151,30,0.3)",
-            }}
-          >
-            <Award size={12} /> Serving Bartow, FL since 1985
-          </div>
+          {page?.hero_badge && (
+            <div
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-6"
+              style={{
+                background: "rgba(200,151,30,0.15)",
+                color: "var(--gold-light)",
+                border: "1px solid rgba(200,151,30,0.3)",
+              }}
+            >
+              <Award size={12} /> {page.hero_badge}
+            </div>
+          )}
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-5">
-            Bartow Awards &amp; Gifts —<br />
-            <span style={{ color: "var(--gold-light)" }}>Custom Engraving</span>
+            {page?.title}<br />
+            <span style={{ color: "var(--gold-light)" }}>{page?.heading_highlight}</span>
           </h1>
 
           <p className="text-white/70 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
-            Browse our full catalog of trophies, plaques, medals, acrylic
-            awards, name badges, and gifts. Pick what you love — we&apos;ll
-            handle the rest.
+            {page?.excerpt}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -48,13 +68,13 @@ export default function HomePage() {
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-white text-sm transition-colors"
               style={{ background: "var(--gold)" }}
             >
-              Browse Catalog <ArrowRight size={15} />
+              {page?.cta_primary_label || "Browse Our Catalog"} <ArrowRight size={15} />
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-white/90 text-sm border border-white/30 hover:bg-white/10 transition-colors"
             >
-              <Phone size={14} /> Contact Us
+              <Phone size={14} /> {page?.cta_secondary_label || "Get a Quote"}
             </Link>
           </div>
         </div>
@@ -65,27 +85,24 @@ export default function HomePage() {
       {/* ── TRUST BAR ──────────────────────────────────────────────────── */}
       <section className="bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { icon: <Award size={20} />, label: "40+ Years Experience" },
-            { icon: <Star size={20} />, label: "Custom Engraving" },
-            { icon: <CheckCircle size={20} />, label: "9 Product Catalogs" },
-            { icon: <Phone size={20} />, label: "Personal Service" },
-          ].map((item) => (
-            <div
-              key={item.label}
-              className="flex items-center gap-2.5 justify-center md:justify-start"
-            >
-              <span style={{ color: "var(--gold)" }}>{item.icon}</span>
-              <span className="text-sm font-semibold text-gray-700">
-                {item.label}
-              </span>
-            </div>
-          ))}
+          {trustItems.map((item) => {
+            const Icon = ICON_MAP[item.icon] ?? Award;
+            return (
+              <div
+                key={item.label}
+                className="flex items-center gap-2.5 justify-center md:justify-start"
+              >
+                <span style={{ color: "var(--gold)" }}>
+                  <Icon size={20} />
+                </span>
+                <span className="text-sm font-semibold text-gray-700">{item.label}</span>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       <RssFeed />
-
       <ContactCTA />
     </>
   );

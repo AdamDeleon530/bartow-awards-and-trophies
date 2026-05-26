@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Menu, X, Phone, Mail } from "lucide-react";
-import { business } from "@/config/business";
+import type { BusinessConfig } from "@/lib/config";
 
-export default function Header() {
+export default function Header({ business }: { business: BusinessConfig }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -37,7 +37,6 @@ export default function Header() {
       {/* Main nav */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-          {/* Logo */}
           <Link href="/" className="flex-shrink-0 flex flex-col leading-tight">
             <span className="font-bold text-xl tracking-tight" style={{ color: "var(--navy)" }}>
               {business.namePrimary}
@@ -47,7 +46,6 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
             <Link href="/catalog" className="py-5 link-underline hover:text-amber-700 transition-colors">Catalog</Link>
             <Link href="/gallery" className="py-5 link-underline hover:text-amber-700 transition-colors">Gallery</Link>
@@ -55,7 +53,6 @@ export default function Header() {
             <Link href="/contact" className="py-5 link-underline hover:text-amber-700 transition-colors">Contact</Link>
           </nav>
 
-          {/* Right actions */}
           <div className="flex items-center gap-2">
             <a
               href={business.phone.href}
@@ -64,7 +61,6 @@ export default function Header() {
             >
               <Phone size={15} /> Call Us
             </a>
-
             <button
               onClick={() => setMobileOpen((o) => !o)}
               className="md:hidden flex items-center justify-center w-9 h-9 rounded-full hover:bg-gray-100 transition-colors"
@@ -74,7 +70,6 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mobile nav */}
         {mobileOpen && (
           <div className="md:hidden border-t border-gray-100 bg-white pb-4 px-4 pt-3 flex gap-5 text-sm font-medium text-gray-700">
             <Link href="/catalog" onClick={() => setMobileOpen(false)}>Catalog</Link>

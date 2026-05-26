@@ -22,4 +22,12 @@ export const business = {
     detail: "Mon–Fri: 10am–5:30pm",
     note: "Closed 1–2pm daily",
   },
+  cta: {
+    heading: "Ready to Order?",
+    body: "Call or email us to get started on your custom award or trophy order.",
+    emailLabel: "Email Us",
+  },
+  footer: {
+    tagline: "Custom awards, trophies, and engraving for every occasion.",
+  },
 } as const;

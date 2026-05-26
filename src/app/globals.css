@@ -14,9 +14,11 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
+  overflow-x: hidden;
   font-family: var(--font-body), system-ui, sans-serif;
   background-color: var(--cream);
   color: var(--charcoal);
