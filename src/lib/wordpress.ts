@@ -60,7 +60,13 @@ export interface WpPage {
 }
 
 export function stripHtml(html: string) {
-  return html.replace(/<[^>]+>/g, "").replace(/&[a-z]+;/gi, " ").trim();
+  return html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&amp;/gi, "&")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&[a-z]+;/gi, " ")
+    .trim();
 }
 
 export async function fetchWpPosts(perPage = 10): Promise<WpPost[]> {
