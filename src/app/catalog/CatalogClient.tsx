@@ -13,13 +13,29 @@ export default function CatalogClient({ suppliers }: { suppliers: Supplier[] }) 
   const [active, setActive] = useState(0);
 
   return (
-    <div className="flex flex-col" style={{ height: 'calc(100vh - 100px)' }}>
-      <div style={{ background: 'var(--navy)' }} className="flex-shrink-0">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
-            <span className="mr-2 whitespace-nowrap hidden sm:block">
-              <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Catalog' }]} />
-            </span>
+    <div className="flex flex-col" style={{ height: 'calc(100dvh - 64px)' }}>
+      {/* Header bar */}
+      <div style={{ background: 'var(--navy)' }} className="flex-shrink-0 px-4 py-3">
+        <div className="max-w-7xl mx-auto">
+          <div className="hidden sm:block mb-2">
+            <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Catalog' }]} />
+          </div>
+
+          {/* Mobile: dropdown */}
+          <div className="sm:hidden">
+            <select
+              value={active}
+              onChange={(e) => setActive(Number(e.target.value))}
+              className="w-full rounded-lg px-3 py-2.5 text-sm font-semibold text-gray-900 bg-white border-0 focus:outline-none"
+            >
+              {suppliers.map((s, i) => (
+                <option key={s.id} value={i}>{s.name}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* Desktop: tab buttons */}
+          <div className="hidden sm:flex items-center gap-1 overflow-x-auto no-scrollbar">
             {suppliers.map((s, i) => (
               <button
                 key={s.id}
@@ -38,6 +54,7 @@ export default function CatalogClient({ suppliers }: { suppliers: Supplier[] }) 
         </div>
       </div>
 
+      {/* iframe */}
       <div className="flex-1 relative">
         {suppliers.map((s, i) => (
           <iframe

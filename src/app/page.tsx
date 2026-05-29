@@ -84,13 +84,13 @@ export default async function HomePage() {
 
       {/* ── TRUST BAR ──────────────────────────────────────────────────── */}
       <section className="bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="max-w-7xl mx-auto px-4 py-6 flex flex-wrap justify-center gap-x-14 gap-y-4">
           {trustItems.map((item) => {
             const Icon = ICON_MAP[item.icon] ?? Award;
             return (
               <div
                 key={item.label}
-                className="flex items-center gap-2.5 justify-center md:justify-start"
+                className="flex items-center gap-2.5"
               >
                 <span style={{ color: "var(--gold)" }}>
                   <Icon size={20} />
