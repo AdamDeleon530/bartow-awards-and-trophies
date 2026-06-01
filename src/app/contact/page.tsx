@@ -13,6 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const MAPS_QUERY = "1560+N+Park+Ave+Bartow+FL+33830";
+const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`;
+const MAPS_EMBED = `https://maps.google.com/maps?q=${MAPS_QUERY}&output=embed&z=15`;
+
 export default async function ContactPage() {
   const [business, page] = await Promise.all([
     getBusinessConfig(),
@@ -42,7 +46,15 @@ export default async function ContactPage() {
               <a href={business.email.href} className="font-semibold hover:underline break-all">{business.email.display}</a>
             </InfoRow>
             <InfoRow icon={<MapPin size={18} />} label="Address">
-              <span>{business.address.line1}<br />{business.address.line2}</span>
+              <a
+                href={MAPS_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold hover:underline"
+                style={{ color: "inherit" }}
+              >
+                {business.address.line1}<br />{business.address.line2}
+              </a>
             </InfoRow>
             <InfoRow icon={<Clock size={18} />} label="Hours">
               <div>
@@ -69,8 +81,43 @@ export default async function ContactPage() {
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Send a Message</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">Send a Message</h2>
+          {page?.disclaimer && (
+            <p className="text-sm text-gray-500 mb-6">{page.disclaimer}</p>
+          )}
           <ContactForm />
+        </div>
+      </div>
+
+      {/* Map */}
+      <div className="max-w-7xl mx-auto px-4 pb-14">
+        <div className="rounded-3xl overflow-hidden shadow-lg border border-gray-100">
+          <div className="flex items-center justify-between px-5 py-4 bg-white border-b border-gray-100">
+            <div className="flex items-center gap-2.5">
+              <MapPin size={16} style={{ color: "var(--gold)" }} />
+              <span className="text-sm font-semibold text-gray-800">
+                {business.address.line1}, {business.address.line2}
+              </span>
+            </div>
+            <a
+              href={MAPS_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold px-4 py-1.5 rounded-full text-white transition-opacity hover:opacity-90 whitespace-nowrap"
+              style={{ background: "var(--navy)" }}
+            >
+              Get Directions
+            </a>
+          </div>
+          <iframe
+            src={MAPS_EMBED}
+            width="100%"
+            height="380"
+            style={{ border: 0, display: "block" }}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Bartow Awards & Gifts location"
+          />
         </div>
       </div>
     </div>

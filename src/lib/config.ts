@@ -11,6 +11,7 @@ export interface BusinessConfig {
   hours: { short: string; detail: string; note: string };
   cta: { heading: string; body: string; emailLabel: string };
   footer: { tagline: string };
+  facebookUrl: string;
 }
 
 const WP_API = "https://bartowawards.com/wp-json/bartow/v1";
@@ -54,6 +55,7 @@ export async function getBusinessConfig(): Promise<BusinessConfig> {
       footer: {
         tagline: d.footer_tagline || fallback.footer.tagline,
       },
+      facebookUrl: d.facebook_url || fallback.facebookUrl,
     };
   } catch {
     return fallback;

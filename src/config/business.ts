@@ -30,4 +30,5 @@ export const business = {
   footer: {
     tagline: "Custom awards, trophies, and engraving for every occasion.",
   },
+  facebookUrl: "https://www.facebook.com/p/Bartow-Awards-Gift-Shop-LLC-61577578004401/",
 } as const;

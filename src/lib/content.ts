@@ -28,13 +28,14 @@ export interface PageContent {
   sticky_bar_text: string;
   tip_title: string;
   tip_body: string;
+  disclaimer: string;
   seo: PageSeo;
 }
 
 export async function fetchPageContent(slug: string): Promise<PageContent | null> {
   try {
     const res = await fetch(
-      `${WP_BASE}/pages?slug=${encodeURIComponent(slug)}&_fields=title,excerpt,content,hero_badge,heading_highlight,cta_primary_label,cta_secondary_label,sticky_bar_text,tip_title,tip_body,yoast_head_json,_links&_embed=wp:featuredmedia`,
+      `${WP_BASE}/pages?slug=${encodeURIComponent(slug)}&_fields=title,excerpt,content,hero_badge,heading_highlight,cta_primary_label,cta_secondary_label,sticky_bar_text,tip_title,tip_body,disclaimer,yoast_head_json,_links&_embed=wp:featuredmedia`,
       { next: { revalidate: 3600 } }
     );
     if (!res.ok) return null;
@@ -53,6 +54,7 @@ export async function fetchPageContent(slug: string): Promise<PageContent | null
       sticky_bar_text:      page.sticky_bar_text      || "",
       tip_title:            page.tip_title            || "",
       tip_body:             page.tip_body             || "",
+      disclaimer:           page.disclaimer           || "",
       seo: {
         title:       page.yoast_head_json?.title       || "",
         description: page.yoast_head_json?.description || "",

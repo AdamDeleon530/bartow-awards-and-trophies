@@ -41,7 +41,14 @@ export default async function Footer() {
           <ul className="space-y-3 text-sm text-white/70">
             <li className="flex gap-2.5">
               <MapPin size={15} className="flex-shrink-0 mt-0.5" style={{ color: "var(--gold)" }} />
-              <span>{business.address.line1}<br />{business.address.line2}</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=1560+N+Park+Ave+Bartow+FL+33830"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                {business.address.line1}<br />{business.address.line2}
+              </a>
             </li>
             <li className="flex gap-2.5">
               <Phone size={15} className="flex-shrink-0" style={{ color: "var(--gold)" }} />
