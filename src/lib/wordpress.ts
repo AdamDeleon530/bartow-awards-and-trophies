@@ -116,7 +116,7 @@ export async function fetchCatalogItems(): Promise<WpCatalogItem[]> {
   try {
     const res = await fetch(
       `${WP_BASE}/catalog_items?status=publish&per_page=50&orderby=menu_order&order=asc`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 60 } }
     );
     if (!res.ok) return [];
     return res.json();
