@@ -164,3 +164,19 @@ export async function fetchPageBySlug(slug: string): Promise<WpPage | null> {
     return null;
   }
 }
+
+export async function fetchMediaBySlug(slug: string): Promise<{ src: string; alt: string } | null> {
+  try {
+    const res = await fetch(
+      `${WP_BASE}/media?slug=${encodeURIComponent(slug)}&_fields=source_url,alt_text`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return null;
+    const items = await res.json();
+    const item = items[0];
+    if (!item) return null;
+    return { src: item.source_url, alt: item.alt_text || slug };
+  } catch {
+    return null;
+  }
+}

@@ -1,9 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Award, Phone, Star, CheckCircle } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import ContactCTA from "@/components/layout/ContactCTA";
 import RssFeed from "@/components/home/RssFeed";
-import { fetchTrustItems, stripHtml } from "@/lib/wordpress";
+import { fetchTrustItems, fetchMediaBySlug, stripHtml } from "@/lib/wordpress";
 import { fetchPageContent } from "@/lib/content";
 
 const ICON_MAP: Record<string, LucideIcon> = { Award, Star, CheckCircle, Phone };
@@ -17,9 +18,10 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [page, wpTrustItems] = await Promise.all([
+  const [page, wpTrustItems, kittysImage] = await Promise.all([
     fetchPageContent("home"),
     fetchTrustItems(),
+    fetchMediaBySlug("kittys_corner"),
   ]);
 
   const trustItems: { icon: string; label: string }[] = wpTrustItems.map((item) => ({
@@ -88,10 +90,7 @@ export default async function HomePage() {
           {trustItems.map((item) => {
             const Icon = ICON_MAP[item.icon] ?? Award;
             return (
-              <div
-                key={item.label}
-                className="flex items-center gap-2.5"
-              >
+              <div key={item.label} className="flex items-center gap-2.5">
                 <span style={{ color: "var(--gold)" }}>
                   <Icon size={20} />
                 </span>
@@ -103,6 +102,47 @@ export default async function HomePage() {
       </section>
 
       <RssFeed />
+
+      {/* ── KITTY'S CORNER ─────────────────────────────────────────────── */}
+      {kittysImage && (
+        <section className="py-14 px-4 bg-white">
+          <div className="max-w-3xl mx-auto">
+            <Link
+              href="/gallery?filter=kittys_corner"
+              className="group flex flex-col overflow-hidden rounded-3xl shadow-lg"
+              style={{ background: "var(--cream)" }}
+            >
+              <div className="relative w-full aspect-square overflow-hidden">
+                <Image
+                  src={kittysImage.src}
+                  alt={kittysImage.alt || "Kitty's Corner gift shop"}
+                  fill
+                  className="object-contain transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 768px"
+                />
+              </div>
+              <div className="flex flex-col items-center text-center px-6 py-8">
+                <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "var(--gold)" }}>
+                  Now Inside Our Store
+                </p>
+                <h2 className="text-3xl font-bold text-gray-900 mb-3">
+                  Kitty&apos;s Corner
+                </h2>
+                <p className="text-gray-500 text-sm leading-relaxed mb-6 max-w-md">
+                  A charming gift shop tucked inside Bartow Awards &amp; Gifts. Browse unique gifts, seasonal décor, and one-of-a-kind finds.
+                </p>
+                <span
+                  className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full text-white transition-opacity group-hover:opacity-90"
+                  style={{ background: "var(--navy)" }}
+                >
+                  See the Collection <ArrowRight size={14} />
+                </span>
+              </div>
+            </Link>
+          </div>
+        </section>
+      )}
+
       <ContactCTA />
     </>
   );

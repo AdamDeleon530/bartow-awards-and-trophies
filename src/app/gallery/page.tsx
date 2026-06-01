@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail } from "lucide-react";
 import GalleryGrid from "./GalleryGrid";
-import { type GalleryImage, type GalleryCategory } from "@/data/gallery";
+import { type GalleryImage, type GalleryCategory, galleryCategories } from "@/data/gallery";
 import { fetchWpGallery } from "@/lib/wordpress";
 import { getBusinessConfig } from "@/lib/config";
 import { fetchPageContent } from "@/lib/content";
@@ -14,13 +14,21 @@ export async function generateMetadata() {
   };
 }
 
-const validCategories = new Set(["trophies", "plaques", "awards", "figurines"]);
+const validCategories = new Set<string>(galleryCategories.map((c) => c.id).filter((id) => id !== "all"));
 
 function stripHtml(html: string) {
   return html.replace(/<[^>]+>/g, "").replace(/&[a-z]+;/gi, " ").trim();
 }
 
-export default async function GalleryPage() {
+export default async function GalleryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ filter?: string }>;
+}) {
+  const { filter } = await searchParams;
+  const initialCategory: GalleryCategory | "all" =
+    filter && validCategories.has(filter) ? (filter as unknown as GalleryCategory) : "all";
+
   const [business, page, wpMedia] = await Promise.all([
     getBusinessConfig(),
     fetchPageContent("gallery"),
@@ -52,7 +60,7 @@ export default async function GalleryPage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 py-10">
-          <GalleryGrid images={images} />
+          <GalleryGrid images={images} initialCategory={initialCategory} />
         </div>
       </div>
 

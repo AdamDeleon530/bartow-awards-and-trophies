@@ -6,8 +6,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { type GalleryImage, type GalleryCategory, galleryCategories } from "@/data/gallery";
 
-export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
-  const [activeCategory, setActiveCategory] = useState<GalleryCategory | "all">("all");
+export default function GalleryGrid({
+  images,
+  initialCategory = "all",
+}: {
+  images: GalleryImage[];
+  initialCategory?: GalleryCategory | "all";
+}) {
+  const [activeCategory, setActiveCategory] = useState<GalleryCategory | "all">(initialCategory);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filtered = activeCategory === "all" ? images : images.filter((img) => img.category === activeCategory);

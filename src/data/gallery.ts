@@ -1,4 +1,4 @@
-export type GalleryCategory = "trophies" | "plaques" | "awards" | "figurines";
+export type GalleryCategory = "trophies" | "plaques" | "awards" | "figurines" | "kittys_corner";
 
 export const galleryCategories: {
   id: GalleryCategory | "all";
@@ -9,6 +9,7 @@ export const galleryCategories: {
   { id: "plaques", label: "Plaques" },
   { id: "awards", label: "Awards" },
   { id: "figurines", label: "Figurines & Gifts" },
+  { id: "kittys_corner", label: "Kitty's Corner" },
 ];
 
 export interface GalleryImage {
