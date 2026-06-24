@@ -90,7 +90,7 @@ export async function fetchWpGallery(): Promise<WpMedia[]> {
     );
     if (!res.ok) return [];
     const items: WpMedia[] = await res.json();
-    const validCategories = ["trophies", "plaques", "awards", "figurines", "kittys_corner"];
+    const validCategories = ["trophies", "plaques", "awards", "figurines", "kittys_corner", "team_photo"];
     return items.filter((m) =>
       validCategories.includes(stripHtml(m.caption.rendered).toLowerCase())
     );

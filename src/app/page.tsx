@@ -1,6 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Award, Phone, Star, CheckCircle, Search, Pencil, Package } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Phone,
+  Star,
+  CheckCircle,
+  Search,
+  Pencil,
+  Package,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import ContactCTA from "@/components/layout/ContactCTA";
 import HeroSplash from "@/components/home/HeroSplash";
@@ -16,7 +25,12 @@ import {
 import { fetchPageContent } from "@/lib/content";
 import { getBusinessConfig } from "@/lib/config";
 
-const ICON_MAP: Record<string, LucideIcon> = { Award, Star, CheckCircle, Phone };
+const ICON_MAP: Record<string, LucideIcon> = {
+  Award,
+  Star,
+  CheckCircle,
+  Phone,
+};
 
 const CATEGORY_CARDS = [
   {
@@ -71,33 +85,43 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [page, wpTrustItems, kittysImage, business, galleryItems, teamPhoto] =
+  const [page, wpTrustItems, kittysImage, business, galleryItems] =
     await Promise.all([
       fetchPageContent("home"),
       fetchTrustItems(),
       fetchMediaBySlug("kittys_corner"),
       getBusinessConfig(),
       fetchWpGallery(),
-      fetchMediaBySlug("team-photo"),
     ]);
 
   const trustItems: { icon: string; label: string }[] = wpTrustItems.map(
     (item) => ({
       icon: item.icon_name ?? "Award",
       label: stripHtml(item.title.rendered),
-    })
+    }),
   );
+
+  const teamPhoto =
+    galleryItems.find(
+      (m) => stripHtml(m.caption.rendered).toLowerCase() === "team_photo",
+    ) ?? null;
+
+  const EXCLUDED_FROM_PREVIEW = new Set(["kittys_corner", "team_photo"]);
 
   // First image per category for the category cards
   const galleryByCategory = new Map<string, WpMedia>();
   galleryItems.forEach((item) => {
     const cat = stripHtml(item.caption.rendered).toLowerCase();
-    if (!galleryByCategory.has(cat)) galleryByCategory.set(cat, item);
+    if (!EXCLUDED_FROM_PREVIEW.has(cat) && !galleryByCategory.has(cat))
+      galleryByCategory.set(cat, item);
   });
 
-  // Up to 6 non-kittys_corner images for the gallery preview
+  // Up to 6 non-kittys_corner/team_photo images for the gallery preview
   const previewImages = galleryItems
-    .filter((m) => stripHtml(m.caption.rendered).toLowerCase() !== "kittys_corner")
+    .filter(
+      (m) =>
+        !EXCLUDED_FROM_PREVIEW.has(stripHtml(m.caption.rendered).toLowerCase()),
+    )
     .slice(0, 6);
 
   return (
@@ -297,8 +321,8 @@ export default async function HomePage() {
                 Simple from Start to Finish
               </h2>
               <p className="text-white/60 max-w-md mx-auto text-sm leading-relaxed">
-                Getting a custom award shouldn&apos;t be complicated. Here&apos;s how
-                we make it easy.
+                Getting a custom award shouldn&apos;t be complicated.
+                Here&apos;s how we make it easy.
               </p>
             </ScrollReveal>
 
@@ -321,8 +345,12 @@ export default async function HomePage() {
                     >
                       <Icon size={18} style={{ color: "var(--gold-light)" }} />
                     </div>
-                    <h3 className="text-white font-bold text-lg mb-2">{title}</h3>
-                    <p className="text-white/60 text-sm leading-relaxed">{body}</p>
+                    <h3 className="text-white font-bold text-lg mb-2">
+                      {title}
+                    </h3>
+                    <p className="text-white/60 text-sm leading-relaxed">
+                      {body}
+                    </p>
                   </div>
                 </ScrollReveal>
               ))}
@@ -382,23 +410,66 @@ export default async function HomePage() {
           </section>
         )}
 
-        {/* ── TEAM / ABOUT SNIPPET ───────────────────────────────────── */}
+        {/* ── CREW PHOTO ─────────────────────────────────────────────── */}
         {teamPhoto && (
-          <section className="py-20 px-4" style={{ background: "var(--cream)" }}>
-            <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-              <ScrollReveal from="left">
-                <div className="relative w-full overflow-hidden rounded-3xl shadow-xl" style={{ aspectRatio: "4/3" }}>
-                  <Image
-                    src={teamPhoto.src}
-                    alt={teamPhoto.alt || "The Bartow Awards & Gifts team"}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
+          <section
+            className="py-20 px-4"
+            style={{ background: "var(--cream)" }}
+          >
+            <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-14">
+              {/* Polaroid card */}
+              <ScrollReveal
+                from="left"
+                className="flex-shrink-0 flex justify-center"
+              >
+                <div
+                  style={{
+                    transform: "rotate(-3deg)",
+                    transformOrigin: "center",
+                  }}
+                >
+                  <div
+                    className="relative bg-white shadow-2xl"
+                    style={{
+                      padding: "12px 12px 24px",
+                      width: "340px",
+                      maxWidth: "90vw",
+                    }}
+                  >
+                    {/* gold pin */}
+                    <div
+                      className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full shadow-md z-10 border-2 border-white"
+                      style={{ background: "var(--gold)" }}
+                    />
+                    <div
+                      className="relative overflow-hidden"
+                      style={{ aspectRatio: "1/1" }}
+                    >
+                      <Image
+                        src={teamPhoto.source_url}
+                        alt={
+                          teamPhoto.alt_text || "The Bartow Awards & Gifts crew"
+                        }
+                        fill
+                        className="object-cover"
+                        sizes="340px"
+                      />
+                    </div>
+                    <p
+                      className="text-center mt-3 text-gray-500 text-sm"
+                      style={{
+                        fontFamily: "Georgia, serif",
+                        fontStyle: "italic",
+                      }}
+                    >
+                      The crew ✌️
+                    </p>
+                  </div>
                 </div>
               </ScrollReveal>
 
-              <ScrollReveal from="right" delay={100}>
+              {/* Copy */}
+              <ScrollReveal from="right" delay={120}>
                 <p
                   className="text-xs font-semibold uppercase tracking-widest mb-4"
                   style={{ color: "var(--gold)" }}
