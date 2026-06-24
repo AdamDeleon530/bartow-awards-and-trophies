@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
+import CatalogTour from '@/components/catalog/CatalogTour';
 
 export interface Supplier {
   id: string;
@@ -14,6 +15,8 @@ export default function CatalogClient({ suppliers }: { suppliers: Supplier[] }) 
 
   return (
     <div className="flex flex-col" style={{ height: 'calc(100dvh - 64px)' }}>
+      <CatalogTour />
+
       {/* Header bar */}
       <div style={{ background: 'var(--navy)' }} className="flex-shrink-0 px-4 py-3">
         <div className="max-w-7xl mx-auto">
@@ -24,6 +27,7 @@ export default function CatalogClient({ suppliers }: { suppliers: Supplier[] }) 
           {/* Mobile: dropdown */}
           <div className="sm:hidden">
             <select
+              id="catalog-dropdown"
               value={active}
               onChange={(e) => setActive(Number(e.target.value))}
               className="w-full rounded-lg px-3 py-2.5 text-sm font-semibold text-gray-900 bg-white border-0 focus:outline-none"
@@ -35,7 +39,7 @@ export default function CatalogClient({ suppliers }: { suppliers: Supplier[] }) 
           </div>
 
           {/* Desktop: tab buttons */}
-          <div className="hidden sm:flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <div id="catalog-tabs" className="hidden sm:flex items-center gap-1 overflow-x-auto no-scrollbar">
             {suppliers.map((s, i) => (
               <button
                 key={s.id}
@@ -55,7 +59,7 @@ export default function CatalogClient({ suppliers }: { suppliers: Supplier[] }) 
       </div>
 
       {/* iframe */}
-      <div className="flex-1 relative">
+      <div id="catalog-content" className="flex-1 relative">
         {suppliers.map((s, i) => (
           <iframe
             key={s.id}

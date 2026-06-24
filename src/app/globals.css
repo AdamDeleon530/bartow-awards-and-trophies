@@ -64,6 +64,37 @@ h1, h2, h3, h4 {
   outline-offset: 2px;
 }
 
+/* Driver.js tour overrides */
+.driver-popover {
+  border-radius: 12px !important;
+  box-shadow: 0 20px 60px rgba(13,31,60,0.25) !important;
+}
+.driver-popover-title {
+  color: var(--navy) !important;
+  font-size: 1rem !important;
+}
+.driver-popover-description {
+  color: #4b5563 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.6 !important;
+}
+.driver-popover-footer button.driver-popover-next-btn,
+.driver-popover-footer button.driver-popover-done-btn {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  font-size: 0.8rem !important;
+}
+.driver-popover-footer button.driver-popover-prev-btn {
+  border-radius: 999px !important;
+  font-size: 0.8rem !important;
+}
+.driver-popover-progress-text {
+  color: #9ca3af !important;
+  font-size: 0.75rem !important;
+}
+
 /* Navy outline button — hover fills navy */
 .btn-navy-outline {
   border: 2px solid var(--navy);
