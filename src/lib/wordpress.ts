@@ -90,7 +90,7 @@ export async function fetchWpGallery(): Promise<WpMedia[]> {
     );
     if (!res.ok) return [];
     const items: WpMedia[] = await res.json();
-    const validCategories = ["trophies", "plaques", "awards", "figurines", "kittys_corner", "team_photo"];
+    const validCategories = ["trophies", "plaques", "awards", "figurines", "kittys_corner"];
     return items.filter((m) =>
       validCategories.includes(stripHtml(m.caption.rendered).toLowerCase())
     );
@@ -160,6 +160,24 @@ export async function fetchPageBySlug(slug: string): Promise<WpPage | null> {
     if (!res.ok) return null;
     const pages: WpPage[] = await res.json();
     return pages[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchTeamPhoto(): Promise<{ src: string; alt: string } | null> {
+  try {
+    const res = await fetch(
+      `${WP_BASE}/media?media_type=image&search=team_photo&per_page=10`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return null;
+    const items: WpMedia[] = await res.json();
+    const item = items.find(
+      (m) => stripHtml(m.caption.rendered).toLowerCase() === "team_photo"
+    );
+    if (!item) return null;
+    return { src: item.source_url, alt: item.alt_text || "The Bartow Awards & Gifts crew" };
   } catch {
     return null;
   }

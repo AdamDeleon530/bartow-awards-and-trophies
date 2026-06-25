@@ -18,8 +18,8 @@ export const business = {
     cityFull: "Bartow, Florida",
   },
   hours: {
-    short: "Mon–Fri 10am–5:30pm",
-    detail: "Mon–Fri: 10am–5:30pm",
+    short: "Mon–Fri 10am–5:30pm, Sat 10am–2pm",
+    detail: "Mon–Fri: 10am–5:30pm · Sat: 10am–2pm",
     note: "Closed 1–2pm daily",
   },
   cta: {

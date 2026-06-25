@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Phone } from "lucide-react";
 import { getBusinessConfig } from "@/lib/config";
 
@@ -17,13 +18,13 @@ export default async function ContactCTA() {
           >
             <Phone size={14} /> {business.phone.display}
           </a>
-          <a
-            href={business.email.href}
+          <Link
+            href="/contact"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-white text-sm hover:opacity-90 transition-opacity"
             style={{ background: "var(--gold)" }}
           >
             {cta.emailLabel}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

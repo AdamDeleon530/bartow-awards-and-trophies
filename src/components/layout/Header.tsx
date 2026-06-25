@@ -30,7 +30,7 @@ export default function Header({ business }: { business: BusinessConfig }) {
               <span>{business.email.display}</span>
             </a>
           </div>
-          <span className="text-white/60 text-xs">{business.hours.short} · {business.address.city}</span>
+          <span className="text-white/60 text-xs">{business.hours.short.split(",")[0]} · {business.address.city}</span>
         </div>
       </div>
 

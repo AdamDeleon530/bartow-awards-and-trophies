@@ -19,6 +19,7 @@ import {
   fetchTrustItems,
   fetchMediaBySlug,
   fetchWpGallery,
+  fetchTeamPhoto,
   stripHtml,
   type WpMedia,
 } from "@/lib/wordpress";
@@ -85,13 +86,14 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [page, wpTrustItems, kittysImage, business, galleryItems] =
+  const [page, wpTrustItems, kittysImage, business, galleryItems, teamPhoto] =
     await Promise.all([
       fetchPageContent("home"),
       fetchTrustItems(),
       fetchMediaBySlug("kittys_corner"),
       getBusinessConfig(),
       fetchWpGallery(),
+      fetchTeamPhoto(),
     ]);
 
   const trustItems: { icon: string; label: string }[] = wpTrustItems.map(
@@ -101,12 +103,7 @@ export default async function HomePage() {
     }),
   );
 
-  const teamPhoto =
-    galleryItems.find(
-      (m) => stripHtml(m.caption.rendered).toLowerCase() === "team_photo",
-    ) ?? null;
-
-  const EXCLUDED_FROM_PREVIEW = new Set(["kittys_corner", "team_photo"]);
+  const EXCLUDED_FROM_PREVIEW = new Set(["kittys_corner"]);
 
   // First image per category for the category cards
   const galleryByCategory = new Map<string, WpMedia>();
@@ -116,13 +113,8 @@ export default async function HomePage() {
       galleryByCategory.set(cat, item);
   });
 
-  // Up to 6 non-kittys_corner/team_photo images for the gallery preview
-  const previewImages = galleryItems
-    .filter(
-      (m) =>
-        !EXCLUDED_FROM_PREVIEW.has(stripHtml(m.caption.rendered).toLowerCase()),
-    )
-    .slice(0, 6);
+  // Up to 6 images for the gallery preview (kittys_corner already excluded by fetchWpGallery)
+  const previewImages = galleryItems.slice(0, 6);
 
   return (
     <>
@@ -446,10 +438,8 @@ export default async function HomePage() {
                       style={{ aspectRatio: "1/1" }}
                     >
                       <Image
-                        src={teamPhoto.source_url}
-                        alt={
-                          teamPhoto.alt_text || "The Bartow Awards & Gifts crew"
-                        }
+                        src={teamPhoto.src}
+                        alt={teamPhoto.alt}
                         fill
                         className="object-cover"
                         sizes="340px"
@@ -505,23 +495,23 @@ export default async function HomePage() {
         {/* ── KITTY'S CORNER ─────────────────────────────────────────── */}
         {kittysImage && (
           <section className="py-14 px-4 bg-white">
-            <div className="max-w-3xl mx-auto">
+            <div className="max-w-5xl mx-auto">
               <ScrollReveal>
                 <Link
                   href="/gallery?filter=kittys_corner"
-                  className="group flex flex-col overflow-hidden rounded-3xl shadow-lg"
+                  className="group flex flex-col md:flex-row overflow-hidden rounded-3xl shadow-lg"
                   style={{ background: "var(--cream)" }}
                 >
-                  <div className="relative w-full aspect-square overflow-hidden">
+                  <div className="relative w-full md:w-1/2 aspect-square flex-shrink-0 overflow-hidden">
                     <Image
                       src={kittysImage.src}
                       alt={kittysImage.alt || "Kitty's Corner gift shop"}
                       fill
                       className="object-contain transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 768px"
+                      sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
-                  <div className="flex flex-col items-center text-center px-6 py-8">
+                  <div className="flex flex-col items-center justify-center text-center px-8 py-10 md:w-1/2">
                     <p
                       className="text-xs font-semibold uppercase tracking-widest mb-3"
                       style={{ color: "var(--gold)" }}
@@ -531,7 +521,7 @@ export default async function HomePage() {
                     <h2 className="text-3xl font-bold text-gray-900 mb-3">
                       Kitty&apos;s Corner
                     </h2>
-                    <p className="text-gray-500 text-sm leading-relaxed mb-6 max-w-md">
+                    <p className="text-gray-500 text-sm leading-relaxed mb-6 max-w-sm">
                       A charming gift shop tucked inside Bartow Awards &amp;
                       Gifts. Browse unique gifts, seasonal décor, and
                       one-of-a-kind finds.

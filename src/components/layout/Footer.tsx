@@ -60,7 +60,12 @@ export default async function Footer() {
             </li>
             <li className="flex gap-2.5">
               <Clock size={15} className="flex-shrink-0 mt-0.5" style={{ color: "var(--gold)" }} />
-              <span>{business.hours.detail}<br />({business.hours.note})</span>
+              <span>
+                {business.hours.detail.split("·").map((h) => (
+                  <span key={h} className="block">{h.trim()}</span>
+                ))}
+                <span className="block opacity-60 text-xs mt-0.5">({business.hours.note})</span>
+              </span>
             </li>
           </ul>
         </div>

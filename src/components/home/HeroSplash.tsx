@@ -1,19 +1,31 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import Image from "next/image";
 
 const LOGO_SRC =
   "https://bartowawards.com/wp-content/uploads/2026/06/Untitled-June-24-2026-at-18.27.18.png";
+const SESSION_KEY = "bartow-splash-shown";
 
 export default function HeroSplash() {
   const [phase, setPhase] = useState<"hold" | "exit" | "done">("hold");
 
+  // Runs before paint — if the session already saw the splash, dismiss instantly
+  // so it never flickers on internal navigation back to the home page.
+  useLayoutEffect(() => {
+    if (sessionStorage.getItem(SESSION_KEY)) {
+      setPhase("done");
+    }
+  }, []);
+
+  // Runs after paint — only fires the animation on a genuine first load.
   useEffect(() => {
+    if (sessionStorage.getItem(SESSION_KEY)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPhase("done");
       return;
     }
+    sessionStorage.setItem(SESSION_KEY, "1");
     const t1 = setTimeout(() => setPhase("exit"), 1100);
     const t2 = setTimeout(() => setPhase("done"), 1950);
     return () => {

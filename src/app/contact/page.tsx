@@ -58,9 +58,10 @@ export default async function ContactPage() {
             </InfoRow>
             <InfoRow icon={<Clock size={18} />} label="Hours">
               <div>
-                <p className="font-semibold">{business.hours.detail}</p>
+                {business.hours.detail.split("·").map((h) => (
+                  <p key={h} className="font-semibold">{h.trim()}</p>
+                ))}
                 <p className="text-gray-400 text-xs mt-1">({business.hours.note})</p>
-                <p className="text-gray-400 text-xs">Closed weekends</p>
               </div>
             </InfoRow>
           </div>
@@ -90,34 +91,53 @@ export default async function ContactPage() {
       </div>
 
       {/* Map */}
-      <div className="max-w-7xl mx-auto px-4 pb-14">
-        <div className="rounded-3xl overflow-hidden shadow-lg border border-gray-100">
-          <div className="flex items-center justify-between px-5 py-4 bg-white border-b border-gray-100">
-            <div className="flex items-center gap-2.5">
-              <MapPin size={16} style={{ color: "var(--gold)" }} />
-              <span className="text-sm font-semibold text-gray-800">
-                {business.address.line1}, {business.address.line2}
-              </span>
-            </div>
-            <a
-              href={MAPS_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-semibold px-4 py-1.5 rounded-full text-white transition-opacity hover:opacity-90 whitespace-nowrap"
-              style={{ background: "var(--navy)" }}
-            >
-              Get Directions
-            </a>
+      <div className="px-4 pb-14" style={{ background: "var(--navy)" }}>
+        <div className="max-w-7xl mx-auto pt-14 pb-2">
+          <div className="text-center mb-8">
+            <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--gold)" }}>
+              We&apos;d Love to See You
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+              Come Visit Us
+            </h2>
+            <p className="text-white/60 text-sm max-w-md mx-auto leading-relaxed">
+              Stop by the shop and see everything in person. We&apos;re open Monday through Friday
+              and always happy to help you find the perfect piece.
+            </p>
           </div>
-          <iframe
-            src={MAPS_EMBED}
-            width="100%"
-            height="380"
-            style={{ border: 0, display: "block" }}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Bartow Awards & Gifts location"
-          />
+
+          <div className="rounded-3xl overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-4 bg-white border-b border-gray-100">
+              <div className="flex items-center gap-2.5">
+                <MapPin size={16} style={{ color: "var(--gold)" }} />
+                <span className="text-sm font-semibold text-gray-800">
+                  {business.address.line1}, {business.address.line2}
+                </span>
+              </div>
+              <a
+                href={MAPS_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold px-4 py-1.5 rounded-full text-white transition-opacity hover:opacity-90 whitespace-nowrap"
+                style={{ background: "var(--gold)" }}
+              >
+                Get Directions
+              </a>
+            </div>
+            <iframe
+              src={MAPS_EMBED}
+              width="100%"
+              height="380"
+              style={{ border: 0, display: "block" }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Bartow Awards & Gifts location"
+            />
+          </div>
+
+          <p className="text-center text-white/40 text-xs mt-5 pb-4">
+            {business.hours.detail} &nbsp;·&nbsp; {business.hours.note}
+          </p>
         </div>
       </div>
     </div>
