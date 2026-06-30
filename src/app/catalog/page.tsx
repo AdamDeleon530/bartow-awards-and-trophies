@@ -2,8 +2,12 @@ import { fetchCatalogItems, stripHtml } from '@/lib/wordpress';
 import CatalogClient, { type Supplier } from './CatalogClient';
 import ContactCTA from '@/components/layout/ContactCTA';
 
-export default async function CatalogPage() {
-  const wpItems = await fetchCatalogItems();
+export default async function CatalogPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  const [wpItems, { tab }] = await Promise.all([fetchCatalogItems(), searchParams]);
 
   const suppliers: Supplier[] = wpItems
     .filter((item) => item.iframe_url)
@@ -15,7 +19,7 @@ export default async function CatalogPage() {
 
   return (
     <>
-      <CatalogClient suppliers={suppliers} />
+      <CatalogClient suppliers={suppliers} initialTab={tab} />
       <ContactCTA />
     </>
   );

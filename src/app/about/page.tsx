@@ -15,13 +15,15 @@ import {
 import type { LucideIcon } from "lucide-react";
 import ContactCTA from "@/components/layout/ContactCTA";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import ScrollReveal from "@/components/home/ScrollReveal";
 import { getBusinessConfig } from "@/lib/config";
 import { fetchPageContent } from "@/lib/content";
-import {
-  fetchTeamMembers,
-  fetchFeatures,
-  stripHtml,
-} from "@/lib/wordpress";
+import { fetchTeamMembers, fetchFeatures, stripHtml } from "@/lib/wordpress";
+
+const TEAM_PHOTO =
+  "https://bartowawards.com/wp-content/uploads/2026/06/qgwilrtyssm3n4u8kogv-scaled.webp";
+const LORI_PHOTO =
+  "https://bartowawards.com/wp-content/uploads/2026/05/lori_with_trophies_compressed-rotated.jpg";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Award,
@@ -43,13 +45,15 @@ function resolveIcon(name: string, size = 24) {
 }
 
 export async function generateMetadata() {
-  const [biz, page] = await Promise.all([getBusinessConfig(), fetchPageContent("about")]);
+  const [biz, page] = await Promise.all([
+    getBusinessConfig(),
+    fetchPageContent("about"),
+  ]);
   return {
     title: page?.seo.title || `About Us | ${biz.name}`,
     description: page?.seo.description || "",
   };
 }
-
 
 export default async function AboutPage() {
   const [business, page, wpTeam, wpFeatures] = await Promise.all([
@@ -88,8 +92,8 @@ export default async function AboutPage() {
       {/* Hero */}
       <div className="relative h-72 md:h-[30rem] w-full overflow-hidden">
         <Image
-          src={page?.heroImageUrl || "/images/storefront.jpg"}
-          alt="Bartow Awards & Gifts storefront"
+          src={page?.heroImageUrl || TEAM_PHOTO}
+          alt="The Bartow Awards & Gifts team"
           fill
           className="object-cover object-top"
           priority
@@ -128,14 +132,94 @@ export default async function AboutPage() {
         />
       </section>
 
+      {/* Lori feature */}
+      <section className="py-20 px-4" style={{ background: "var(--cream)" }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <ScrollReveal from="left" className="relative">
+            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl">
+              <Image
+                src={LORI_PHOTO}
+                alt="Lori holding a trophy at Bartow Awards & Gifts"
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal from="right" delay={100}>
+            <p
+              className="text-xs font-semibold uppercase tracking-widest mb-4"
+              style={{ color: "var(--gold)" }}
+            >
+              Meet Lori
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-6">
+              The Heart Behind
+              <br />
+              Every Order
+            </h2>
+            <p className="text-gray-600 text-sm leading-relaxed mb-4">
+              Lori has been the driving force behind Bartow Awards &amp; Gifts
+              for decades. Her passion for recognition — the kind that actually
+              means something to people — is what makes every order feel
+              personal.
+            </p>
+            <p className="text-gray-600 text-sm leading-relaxed mb-10">
+              Whether you&apos;re ordering a first-place trophy for a
+              seven-year-old or a lifetime achievement award for a retiring
+              teacher, Lori treats every piece with the same care and attention
+              to detail.
+            </p>
+            <div className="flex items-center gap-4">
+              <div className="h-px flex-1 bg-gray-200" />
+              <span className="text-xs text-gray-400 uppercase tracking-widest whitespace-nowrap">
+                Est. {business.founded}
+              </span>
+              <div className="h-px flex-1 bg-gray-200" />
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Team photo — full-bleed */}
+      <ScrollReveal>
+        <div
+          className="relative w-full overflow-hidden"
+          style={{ height: "480px" }}
+        >
+          <Image
+            src={TEAM_PHOTO}
+            alt="The Bartow Awards & Gifts team"
+            fill
+            className="object-cover object-top"
+            sizes="100vw"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "rgba(10,27,60,0.45)" }}
+          />
+          <div className="absolute inset-0 flex items-end justify-center pb-14 px-4 text-center">
+            <div>
+              <p
+                className="text-xs font-semibold uppercase tracking-widest mb-3"
+                style={{ color: "var(--gold)" }}
+              >
+                Our Team
+              </p>
+              <h2 className="text-3xl md:text-4xl font-bold text-white">
+                Good People Making Great Things
+              </h2>
+            </div>
+          </div>
+        </div>
+      </ScrollReveal>
+
       {/* Team */}
       {team.length > 0 && (
         <section className="px-4 pb-14">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-10">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-                Meet the Team
-              </h2>
               <div className="divider-gold mx-auto w-20" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
