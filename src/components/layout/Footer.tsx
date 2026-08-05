@@ -77,6 +77,14 @@ export default async function Footer() {
           <div className="flex gap-4">
             <Link href="/about" className="hover:text-white/70 transition-colors">About</Link>
             <Link href="/contact" className="hover:text-white/70 transition-colors">Contact</Link>
+            <a
+              href="https://thenordicnerd.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white/70 transition-colors"
+            >
+              Powered by The Nordic Nerd
+            </a>
           </div>
         </div>
       </div>
