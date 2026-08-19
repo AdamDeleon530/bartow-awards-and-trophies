@@ -73,7 +73,7 @@ export async function fetchWpPosts(perPage = 10): Promise<WpPost[]> {
   try {
     const res = await fetch(
       `${WP_BASE}/posts?_embed&per_page=${perPage}&status=publish`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return [];
     return res.json();
@@ -86,7 +86,7 @@ export async function fetchWpGallery(): Promise<WpMedia[]> {
   try {
     const res = await fetch(
       `${WP_BASE}/media?media_type=image&per_page=100`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return [];
     const items: WpMedia[] = await res.json();
@@ -103,7 +103,7 @@ export async function fetchTeamMembers(): Promise<WpTeamMember[]> {
   try {
     const res = await fetch(
       `${WP_BASE}/team_members?_embed&status=publish&per_page=20&orderby=menu_order&order=asc`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return [];
     return res.json();
@@ -129,7 +129,7 @@ export async function fetchTrustItems(): Promise<WpTrustItem[]> {
   try {
     const res = await fetch(
       `${WP_BASE}/trust_items?status=publish&per_page=20&orderby=menu_order&order=asc`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return [];
     return res.json();
@@ -142,7 +142,7 @@ export async function fetchFeatures(): Promise<WpFeature[]> {
   try {
     const res = await fetch(
       `${WP_BASE}/features?status=publish&per_page=20&orderby=menu_order&order=asc`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return [];
     return res.json();
@@ -155,7 +155,7 @@ export async function fetchPageBySlug(slug: string): Promise<WpPage | null> {
   try {
     const res = await fetch(
       `${WP_BASE}/pages?slug=${encodeURIComponent(slug)}`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return null;
     const pages: WpPage[] = await res.json();
@@ -169,7 +169,7 @@ export async function fetchTeamPhoto(): Promise<{ src: string; alt: string } | n
   try {
     const res = await fetch(
       `${WP_BASE}/media?media_type=image&search=team_photo&per_page=10`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return null;
     const items: WpMedia[] = await res.json();
@@ -187,7 +187,7 @@ export async function fetchMediaBySlug(slug: string): Promise<{ src: string; alt
   try {
     const res = await fetch(
       `${WP_BASE}/media?slug=${encodeURIComponent(slug)}&_fields=source_url,alt_text`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return null;
     const items = await res.json();

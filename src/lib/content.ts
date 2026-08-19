@@ -36,7 +36,7 @@ export async function fetchPageContent(slug: string): Promise<PageContent | null
   try {
     const res = await fetch(
       `${WP_BASE}/pages?slug=${encodeURIComponent(slug)}&_fields=title,excerpt,content,hero_badge,heading_highlight,cta_primary_label,cta_secondary_label,sticky_bar_text,tip_title,tip_body,disclaimer,yoast_head_json,_links&_embed=wp:featuredmedia`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 300 } }
     );
     if (!res.ok) return null;
     const pages = await res.json();

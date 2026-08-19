@@ -18,7 +18,7 @@ const WP_API = "https://bartowawards.com/wp-json/bartow/v1";
 
 export async function getBusinessConfig(): Promise<BusinessConfig> {
   try {
-    const res = await fetch(`${WP_API}/config`, { next: { revalidate: 3600 } });
+    const res = await fetch(`${WP_API}/config`, { next: { revalidate: 300 } });
     if (!res.ok) return fallback;
     const d = await res.json();
     const phone = d.phone_display || fallback.phone.display;

@@ -8,8 +8,8 @@ export const business = {
     href: "tel:8635343557",
   },
   email: {
-    display: "sam@mcbroomsstamps.com",
-    href: "mailto:sam@mcbroomsstamps.com",
+    display: "sales@bartowawards.com",
+    href: "mailto:sales@bartowawards.com",
   },
   address: {
     line1: "1560 N. Park Avenue",
