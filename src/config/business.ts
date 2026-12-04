@@ -8,8 +8,8 @@ export const business = {
     href: "tel:8635343557",
   },
   email: {
-    display: "sales@bartowawards.com",
-    href: "mailto:sales@bartowawards.com",
+    display: "bartowawardsandgifts@gmail.com",
+    href: "mailto:bartowawardsandgifts@gmail.com",
   },
   address: {
     line1: "1560 N. Park Avenue",
@@ -30,5 +30,6 @@ export const business = {
   footer: {
     tagline: "Custom awards, trophies, and engraving for every occasion.",
   },
-  facebookUrl: "https://www.facebook.com/p/Bartow-Awards-Gift-Shop-LLC-61577578004401/",
+  facebookUrl:
+    "https://www.facebook.com/p/Bartow-Awards-Gift-Shop-LLC-61577578004401/",
 } as const;
